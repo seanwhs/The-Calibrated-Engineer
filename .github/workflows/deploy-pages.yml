@@ -1,0 +1,75 @@
+name: deploy-pages
+
+# Deploys the companion website to GitHub Pages.
+# Works in BOTH layouts:
+#   1. this monorepo pushed as-is  (website lives in ./website)
+#   2. only the ./website folder copied into a new repository root
+# The job auto-detects where package.json lives.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # Injected into Vite so assets resolve under /<repo-name>/ on Pages.
+  VITE_BASE: /${{ github.event.repository.name }}/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect website directory (monorepo or standalone)
+        id: detect
+        run: |
+          if [ -f website/package.json ]; then
+            echo "dir=website" >> "$GITHUB_OUTPUT"
+          elif [ -f package.json ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "No package.json found (neither ./website nor repo root)." && exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ steps.detect.outputs.dir }}/package-lock.json
+
+      - name: Install (deterministic, uses committed package-lock.json)
+        run: npm ci
+        working-directory: ${{ steps.detect.outputs.dir }}
+
+      - name: Build
+        run: npm run build
+        working-directory: ${{ steps.detect.outputs.dir }}
+
+      - name: SPA fallback (copy index.html -> 404.html)
+        run: cp dist/index.html dist/404.html
+        working-directory: ${{ steps.detect.outputs.dir }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.detect.outputs.dir }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
