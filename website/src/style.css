@@ -1,0 +1,15 @@
+:root{color-scheme:light;--paper:#e6eef0;--ink:#12304a;--buoy:#c2401c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.6 'Source Serif 4',Georgia,serif}
+header,main,footer{max-width:46rem;margin:auto;padding:1.25rem}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(2.4rem,8vw,4.5rem);margin:.5rem 0}
+h2{font-size:1.8rem;margin-top:2.5rem}
+a{color:inherit;text-underline-offset:3px}
+canvas{display:block;width:100%;aspect-ratio:4/3;cursor:crosshair;border-block:2px solid var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+button{font:inherit;padding:.4rem .9rem;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--buoy);border-color:var(--buoy);color:#fff}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:3px}
+#status{font-weight:600;min-height:3.2em}
+.small,footer{font-size:.9rem}

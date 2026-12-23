@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Calibrated Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<h1>The Calibrated Engineer</h1>
+<p>Bayesian machine learning and uncertainty quantification, from first principles to production. By Sean Wong.</p>
+</header>
+<main>
+<section aria-labelledby="g">
+<h2 id="g">Bayes Bay</h2>
+<p>A treasure is sunk somewhere in the bay. Sonar pings more often near it, but it sometimes lies. Each column shows how strongly you should believe the treasure is there. Dig when you’re confident.</p>
+<canvas id="bay" tabindex="0" aria-label="Grid of beliefs. Arrow keys move, Enter sends sonar, D digs."></canvas>
+<p id="status" aria-live="polite"></p>
+<div class="controls">
+<button id="mode" aria-pressed="false">Switch to digging</button>
+<button id="new">New game</button>
+<label>Turn the bay <input id="turn" type="range" min="-180" max="180" value="30"></label>
+</div>
+<p class="small">Click a square, or use the arrow keys, Enter to ping and D to dig. The update is Bayes’ theorem: new belief ∝ old belief × chance of that sonar result if the treasure were there.</p>
+</section>
+<section><h2>Read and practise</h2><ul><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/books/main-book.pdf">Main book (PDF, 106 pages)</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/books/main-book.docx">Main book (Word)</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/books/companion-workbook.pdf">Companion workbook with answer keys (PDF)</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/books/companion-workbook.docx">Companion workbook (Word)</a></li></ul></section>
+<section><h2>Build BayLens, part by part</h2><ol start="0"><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-00-introduction.md">Introduction</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-01-uncertainty-foundations.md">Uncertainty foundations</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-02-bayesian-inference-core.md">Bayesian inference core</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-03-metrics-and-calibration.md">Metrics and calibration</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-04-deep-uncertainty.md">Deep uncertainty</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-05-conformal-guarantees.md">Conformal guarantees</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-06-llm-confidence.md">LLM confidence</a></li><li><a href="https://github.com/seanwhs/The-Calibrated-Engineer/blob/main/tutorials/part-07-serving-and-operations.md">Serving and operations</a></li></ol></section>
+</main>
+<footer>Curriculum text © Sean Wong, Draft Edition. Sample datasets are synthetic.</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

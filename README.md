@@ -26,6 +26,7 @@ the-calibrated-engineer/
 │   ├── build_fixtures.py           (regenerates every quoted number — seed 42)
 │   ├── make_figures.py, make_cartoons.py, figstyle.py
 │   └── verify_deep_uncertainty.py  (the Chapter 10 ensemble/dropout demo)
+├── website/                        ← Vite site and the Bayes Bay game (deployed to Pages)
 └── .github/workflows/deploy-pages.yml
 ```
 
